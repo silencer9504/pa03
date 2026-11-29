@@ -1,0 +1,51 @@
+API DE ESTUDIANTES
+
+URL: http://localhost:3001
+Content-Type: application/json
+
+Campos requeridos:
+codigo: texto no vacío, máximo 20 caracteres
+nombres: texto no vacío, máximo 100 caracteres
+apellidos: texto no vacío, máximo 100 caracteres
+correo: texto no vacío, máximo 150 caracteres
+carrera: texto no vacío, máximo 120 caracteres
+correo: dirección electrónica válida.
+codigo: único, sin distinguir mayúsculas ni acentos.
+Se recortan espacios exteriores. Los campos adicionales se ignoran.
+
+GET /estudiantes
+200: lista JSON de registros; [] cuando no hay registros.
+Ejemplo: [{"id":1,"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}]
+
+GET /estudiantes/:id
+id: entero entre 1 y 2147483647.
+200: {"id":1,"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}
+404: {"mensaje":"Estudiante no encontrado."}
+
+POST /estudiantes
+Cuerpo: {"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}
+201: {"mensaje":"Estudiante registrado.","datos":{"id":1,"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}}
+
+PUT /estudiantes/:id
+Reemplaza todos los campos editables; requiere el mismo cuerpo que POST.
+200: {"mensaje":"Estudiante actualizado.","datos":{"id":1,"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}}
+404: {"mensaje":"Estudiante no encontrado."}
+
+DELETE /estudiantes/:id
+No requiere cuerpo.
+200: {"mensaje":"Estudiante eliminado."}
+404: {"mensaje":"Estudiante no encontrado."}
+
+Errores comunes:
+400: ID inválido, campo ausente, tipo incorrecto, texto demasiado largo, JSON inválido o cuerpo mayor de 16 KB.
+Ejemplo: {"mensaje":"El campo codigo es obligatorio y debe ser texto."}
+409: {"mensaje":"El código ya está registrado."}
+500: {"mensaje":"No se pudo completar la operación."}
+Una ruta desconocida devuelve 404: {"mensaje":"Ruta no encontrada."}
+Los errores internos no exponen consultas ni credenciales.
+
+Prueba manual en PowerShell:
+Invoke-RestMethod -Uri http://localhost:3001/estudiantes
+$datos = '{"codigo":"20260001","nombres":"Ana Lucía","apellidos":"Torres Ramírez","correo":"ana.torres@utxyz.edu.pe","carrera":"Ingeniería de Sistemas"}'
+Invoke-RestMethod -Uri http://localhost:3001/estudiantes -Method Post -ContentType 'application/json; charset=utf-8' -Body ([System.Text.Encoding]::UTF8.GetBytes($datos))
+Para actualizar o eliminar, usa el ID recibido al registrar.

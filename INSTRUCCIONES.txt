@@ -1,0 +1,111 @@
+GESTIÓN ACADÉMICA - UNIVERSIDAD TECNOLÓGICA XYZ
+
+REQUISITOS
+Node.js 20.19 o superior, npm, MySQL 8.0.16 o superior y Git.
+Editor recomendado: Visual Studio Code.
+
+ORGANIZACIÓN
+estudiantes/: servicio independiente en el puerto 3001.
+cursos/: servicio independiente en el puerto 3002.
+Cada servicio contiene fuente/configuracion, fuente/rutas, fuente/controladores,
+fuente/modelos, validaciones, sql, herramientas y pruebas propias.
+Las APIs no dependen entre sí y usan dos bases en una sola instancia MySQL.
+No es necesario instalar dependencias en la raíz.
+
+INSTALACIÓN EN OTRO EQUIPO
+1. Abre esta carpeta en Visual Studio Code y una terminal en la raíz.
+2. Ejecuta: npm run instalar
+3. Copia estudiantes/.env.ejemplo a estudiantes/.env y cursos/.env.ejemplo
+   a cursos/.env. En PowerShell:
+   Copy-Item estudiantes/.env.ejemplo estudiantes/.env
+   Copy-Item cursos/.env.ejemplo cursos/.env
+4. Completa las credenciales locales de tu instancia MySQL en ambos .env.
+   BD_HOST: dirección de MySQL; valor habitual 127.0.0.1.
+   BD_PUERTO: puerto de MySQL; valor habitual 3306.
+   BD_USUARIO y BD_CLAVE: usuario y contraseña de MySQL.
+   BD_NOMBRE: bd_estudiantes o bd_cursos, según el servicio.
+   BD_PRUEBAS: bd_estudiantes_pruebas o bd_cursos_pruebas, respectivamente.
+   PUERTO: puerto HTTP de cada servicio, 3001 o 3002.
+5. Inicia MySQL. La cuenta configurada debe poder crear las bases y tablas,
+   crear y eliminar procedimientos, ejecutarlos y consultar/modificar datos.
+6. Ejecuta: npm run preparar
+   Crea las dos bases, tablas, restricciones y procedimientos e inserta cinco
+   estudiantes y cinco cursos. Repetirlo conserva los datos existentes.
+   Los códigos existentes no se duplican ni se sobrescriben.
+   También puedes ejecutar sql/estructura.sql y después sql/datos.sql de cada
+   servicio en MySQL Workbench. Los archivos usan DELIMITER para los procedimientos.
+
+EJECUCIÓN
+En una terminal: npm run estudiantes
+En otra terminal: npm run cursos
+URLs: http://localhost:3001/estudiantes y http://localhost:3002/cursos
+Detén cada servicio con Ctrl+C.
+También puedes usar Ejecutar y depurar en VS Code: Gestión académica.
+
+Cada servicio funciona por separado:
+cd estudiantes
+npm ci
+npm run preparar
+npm start
+Los mismos comandos funcionan dentro de cursos.
+
+PRUEBAS
+Desde la raíz: npm test
+Cobertura: npm run cobertura
+Desde cada servicio:
+npm run pruebas:unitarias
+npm run pruebas:integracion
+npm run cobertura
+
+Jest establece NODE_ENV=test. La configuración selecciona exclusivamente
+bd_estudiantes_pruebas o bd_cursos_pruebas y rechaza otros nombres de prueba.
+Las pruebas de integración crean el esquema de prueba sin datos iniciales y
+limpian únicamente su tabla antes de cada caso. Usan MySQL real y Supertest.
+No ejecutes simultáneamente dos procesos de integración del mismo servicio.
+Las pruebas unitarias comprueban validaciones y fallos de los controladores.
+Los informes HTML quedan en estudiantes/cobertura/lcov-report/index.html y
+cursos/cobertura/lcov-report/index.html. Los umbrales mínimos son 85% en
+sentencias, funciones y líneas, y 75% en ramas.
+
+API Y DATOS
+Consulta documentacion/estudiantes.txt y documentacion/cursos.txt.
+POST y PUT requieren todos los campos editables; id lo genera MySQL.
+La API admite correos repetidos, pues la unicidad solicitada corresponde al código.
+Los créditos se representan como enteros positivos mediante SMALLINT.
+Los modelos usan execute con parámetros para SELECT y CALL; las escrituras
+se realizan exclusivamente mediante procedimientos almacenados.
+La inicialización usa SQL fijo del proyecto y nombres de base permitidos.
+
+INSTANCIA LOCAL PREPARADA EN ESTE EQUIPO
+Se creó una instancia independiente en .mysql/datos, en 127.0.0.1:3307.
+Los dos .env ya contienen credenciales generadas para esta instancia local.
+La contraseña administrativa también está en .env.mysql; no se versiona.
+La instalación y el servicio MySQL96 existentes no fueron modificados.
+Esta instancia es local de desarrollo, utiliza root y solo escucha en loopback.
+No copies .env, .env.mysql ni .mysql al publicar el código.
+
+Después de reiniciar Windows, inicia esta instancia en otra terminal PowerShell:
+& 'C:\Program Files\MySQL\MySQL Server 9.6\bin\mysqld.exe' --no-defaults --basedir='C:/Program Files/MySQL/MySQL Server 9.6' --datadir='D:/INGENIERIA WEB/gestion-academica/.mysql/datos' --bind-address=127.0.0.1 --port=3307 --mysqlx=OFF --console
+Mantén esa terminal abierta mientras uses los servicios.
+Usa Ctrl+C para apagarla cuando se haya iniciado en consola.
+No ejecutes --initialize nuevamente sobre esos datos.
+
+CONTROL DE VERSIONES
+Se usan main, estudiantes, cursos y pruebas, con commits en español.
+Los cambios de las ramas se integran localmente mediante merges.
+Consulta el historial real: git log --graph --oneline --all
+Comprueba los archivos excluidos: git status --ignored --short
+
+GITHUB
+No se configuró un remoto ni se crearon Pull Requests porque no se proporcionó
+un repositorio GitHub autorizado. No se simulan operaciones remotas.
+Cuando dispongas de ese repositorio, agrega su URL como origin y publica:
+git push -u origin main estudiantes cursos pruebas
+Los cambios ya integrados localmente no producen un Pull Request con diferencias.
+Para próximas entregas, publica primero la rama de trabajo, abre el Pull Request
+hacia main en GitHub, revisa las pruebas y realiza la integración desde GitHub.
+Los archivos .env, node_modules, cobertura y datos locales están excluidos de Git.
+
+REFERENCIAS TÉCNICAS
+https://expressjs.com/en/guide/error-handling/
+https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements

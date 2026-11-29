@@ -1,0 +1,57 @@
+VERIFICACIÓN REAL - 29 DE NOVIEMBRE DE 2026
+
+Entorno: Windows, Node.js 20.19.0, MySQL Community Server 9.6.0.
+Instancia local independiente: 127.0.0.1:3307.
+
+COMANDO EJECUTADO
+npm run cobertura
+Resultado: código de salida 0.
+
+ESTUDIANTES
+3 suites aprobadas, 69 pruebas aprobadas.
+Sentencias: 97.82%; ramas: 79.66%; funciones: 100%; líneas: 97.80%.
+Base de integración: bd_estudiantes_pruebas.
+
+CURSOS
+3 suites aprobadas, 68 pruebas aprobadas.
+Sentencias: 97.82%; ramas: 82.25%; funciones: 100%; líneas: 97.80%.
+Base de integración: bd_cursos_pruebas.
+
+ALCANCE DE COBERTURA
+Incluye aplicación, configuración, validaciones, rutas, controladores y modelos.
+El arranque del servidor y las herramientas de instalación no se instrumentan.
+Se verificaron por separado mediante el arranque y las peticiones HTTP reales.
+Los reportes HTML se generan en la carpeta cobertura de cada servicio.
+
+VERIFICACIÓN HTTP DE LOS SERVIDORES INICIADOS
+GET http://127.0.0.1:3001/estudiantes: 200, cinco registros iniciales.
+POST http://127.0.0.1:3001/estudiantes: 201, registro temporal persistido.
+GET http://127.0.0.1:3001/estudiantes/:id: 200, contenido comprobado.
+PUT http://127.0.0.1:3001/estudiantes/:id: 200, cambio comprobado.
+DELETE http://127.0.0.1:3001/estudiantes/:id: 200.
+GET posterior del registro eliminado: 404.
+
+GET http://127.0.0.1:3002/cursos: 200, cinco registros iniciales.
+POST http://127.0.0.1:3002/cursos: 201, registro temporal persistido.
+GET http://127.0.0.1:3002/cursos/:id: 200, contenido comprobado.
+PUT http://127.0.0.1:3002/cursos/:id: 200, cambio comprobado.
+DELETE http://127.0.0.1:3002/cursos/:id: 200.
+GET posterior del registro eliminado: 404.
+
+Los cinco estudiantes y cinco cursos iniciales se conservaron tras las pruebas
+y las peticiones HTTP. Los registros temporales se eliminaron.
+Se consultó information_schema.ROUTINES y se comprobaron los seis procedimientos
+almacenados de las dos bases principales.
+
+CASOS AUTOMATIZADOS
+CRUD completo, listado vacío y ordenado, actualización sin cambios, campos
+obligatorios, tipos incorrectos, límites de texto, IDs inválidos e inexistentes,
+duplicados en registro y actualización, créditos inválidos, correos incorrectos,
+JSON mal formado, cuerpos grandes, rutas desconocidas y respuestas 500.
+Se comprobó la persistencia y que las consultas parametrizadas almacenan texto
+SQL como datos. MySQL también rechaza créditos negativos y códigos duplicados.
+
+GIT Y GITHUB
+Ramas locales: main, estudiantes, cursos y pruebas.
+Commits y merges locales reales, con mensajes en español.
+Sin remoto GitHub configurado; no se realizaron pushes ni Pull Requests.

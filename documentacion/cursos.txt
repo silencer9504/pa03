@@ -13,20 +13,20 @@ Se recortan espacios exteriores. Los campos adicionales se ignoran.
 
 GET /cursos
 200: lista JSON de registros; [] cuando no hay registros.
-Ejemplo: [{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}]
+Ejemplo: [{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}]
 
 GET /cursos/:id
 id: entero entre 1 y 2147483647.
-200: {"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}
+200: {"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}
 404: {"mensaje":"Curso no encontrado."}
 
 POST /cursos
-Cuerpo: {"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}
-201: {"mensaje":"Curso registrado.","datos":{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}}
+Cuerpo: {"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}
+201: {"mensaje":"Curso registrado.","datos":{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}}
 
 PUT /cursos/:id
 Reemplaza todos los campos editables; requiere el mismo cuerpo que POST.
-200: {"mensaje":"Curso actualizado.","datos":{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}}
+200: {"mensaje":"Curso actualizado.","datos":{"id":1,"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}}
 404: {"mensaje":"Curso no encontrado."}
 
 DELETE /cursos/:id
@@ -44,6 +44,6 @@ Los errores internos no exponen consultas ni credenciales.
 
 Prueba manual en PowerShell:
 Invoke-RestMethod -Uri http://localhost:3002/cursos
-$datos = '{"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Carlos Mendoza"}'
+$datos = '{"codigo":"SIS101","nombre":"Programación I","creditos":4,"docente":"Aurelio Lévano"}'
 Invoke-RestMethod -Uri http://localhost:3002/cursos -Method Post -ContentType 'application/json; charset=utf-8' -Body ([System.Text.Encoding]::UTF8.GetBytes($datos))
 Para actualizar o eliminar, usa el ID recibido al registrar.

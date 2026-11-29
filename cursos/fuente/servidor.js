@@ -4,11 +4,14 @@ const { puerto } = require('./configuracion/entorno');
 
 async function iniciar() {
   await conexion.execute('SELECT 1');
-  const servidor = aplicacion.listen(puerto, () => {
+  const servidor = aplicacion.listen(puerto);
+  servidor.once('listening', () => {
     console.log('Servicio de cursos disponible en el puerto ' + puerto + '.');
   });
   servidor.on('error', async (error) => {
-    console.error('No se pudo iniciar el servicio de cursos: ' + error.code);
+    console.error(error.code === 'EADDRINUSE'
+      ? 'El puerto ' + puerto + ' ya está ocupado. El servicio de cursos no se inició.'
+      : 'No se pudo iniciar el servicio de cursos: ' + error.code);
     await conexion.end();
     process.exitCode = 1;
   });

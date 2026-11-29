@@ -1,0 +1,7 @@
+node_modules/
+cobertura/
+.env
+.env.pruebas
+.env.mysql
+.mysql/
+*.log

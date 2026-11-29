@@ -1,0 +1,17 @@
+{
+  "name": "gestion-academica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gestión académica de la Universidad Tecnológica XYZ",
+  "scripts": {
+    "instalar": "npm --prefix estudiantes ci && npm --prefix cursos ci",
+    "preparar": "npm --prefix estudiantes run preparar && npm --prefix cursos run preparar",
+    "estudiantes": "npm --prefix estudiantes start",
+    "cursos": "npm --prefix cursos start",
+    "test": "npm --prefix estudiantes test && npm --prefix cursos test",
+    "cobertura": "npm --prefix estudiantes run cobertura && npm --prefix cursos run cobertura"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

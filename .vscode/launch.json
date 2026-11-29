@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Estudiantes",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/estudiantes/fuente/servidor.js",
+      "cwd": "${workspaceFolder}/estudiantes",
+      "envFile": "${workspaceFolder}/estudiantes/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Cursos",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/cursos/fuente/servidor.js",
+      "cwd": "${workspaceFolder}/cursos",
+      "envFile": "${workspaceFolder}/cursos/.env",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Gestión académica",
+      "configurations": ["Estudiantes", "Cursos"]
+    }
+  ]
+}
